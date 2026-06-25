@@ -3,9 +3,14 @@
 	--text-color: #101010;
     --title-color: var(--background-color);
     --subtitle-color: var(--text-color);
-    --primary-color: #e3783d;
-    --secondary-color: var(--primary-color);
+    --primary-color: #e26522;
+    --primary-gradient-top: hsl(5, 80%, 50%);
+    --primary-gradient-bot: hsl(38, 90%, 48%);
+    --secondary-color: hsl(21, 75%, 48%);
+    --secondary-gradient-top: hsl(5, 82%, 47%);
+    --secondary-gradient-bot: hsl(45, 90%, 45%);
     --accent-color: #fcf1ea;
+    --accent-gradient-end: #ffe6df;
     --button-color: var(--text-color);
     --github-color: var(--text-color);
     --img-filter: none;
@@ -17,8 +22,13 @@
     --title-color: white;
     --subtitle-color: var(--title-color);
     --primary-color: hsl(21, 86%, 42%);
-    --secondary-color: hsl(21, 72%, 39%);
+    --primary-gradient-top: hsl(5, 90%, 43%);
+    --primary-gradient-bot: hsl(38, 95%, 41%);
+    --secondary-color: hsl(21, 72%, 44%);
+    --secondary-gradient-top: hsl(5, 88%, 42%);
+    --secondary-gradient-bot: hsl(45, 93%, 39%);
     --accent-color: #282828;
+    --accent-gradient-end: #202020;
     --button-color: var(--accent-color);
     --github-color: var(--background-color);
     --img-filter: brightness(1.1) drop-shadow(0 0 20px var(--background-color));;
@@ -66,12 +76,13 @@ html {
     overflow: hidden;
     margin: 20px auto;
     border-radius: 50%;
+    box-shadow: 0px 0px 10px 2px gray;
 }
 
 h1 {
     text-align: center;
     color: var(--title-color);
-    background-color: var(--primary-color);
+    background: linear-gradient(to bottom right, var(--primary-gradient-top), var(--primary-gradient-bot));
     border-radius: 30px;
     line-height: normal;
     height: 48;
@@ -118,6 +129,12 @@ a {
     text-align: center;
     & .contact-button {
         margin: 0 10px;
+        box-shadow: 0px 0px 8px 0px #606060;
+        transition: box-shadow 0.25s ease-in-out
+    }
+        
+    > :hover {
+        box-shadow: 0px 0px 8px 0px var(--primary-color);
     }
 }
 
@@ -163,7 +180,8 @@ ul {
 
 li {
     margin: 15px 0;
-    background-color: var(--accent-color);
+    background: linear-gradient(to top left, var(--accent-color), var(--accent-gradient-end));
+    box-shadow: 0px 0px 12px -5px var(--github-color);
     border-radius: 15px;
     padding: 20px;
     
@@ -233,7 +251,8 @@ xpjob {
 
 .project {
     flex: 0 0 100%;
-    background-color: var(--accent-color);
+    background: linear-gradient(-15deg, var(--accent-color), var(--accent-gradient-end));
+    box-shadow: 0px 0px 12px -5px var(--github-color);
     border-radius: 15px;
     padding: 15px;
     display: flex;
@@ -273,11 +292,13 @@ xpjob {
 }
 
 .project-demo-link {
-    background-color: var(--secondary-color);
+    background: linear-gradient(to bottom right, var(--secondary-gradient-top), var(--secondary-gradient-bot)); 
+    box-shadow: 0px 0px 6px -1px var(--primary-color);
 }
 
 .project-github-link {
     background-color: var(--github-color);
+    box-shadow: 0px 0px 6px -1px black;
 }
 
 .section-container {
